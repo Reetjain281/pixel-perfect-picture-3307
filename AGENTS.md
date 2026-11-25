@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Use TanStack leaf routes for the landing, auth, profile, dashboard and detail pages; shared presentation lives in reusable components to keep navigation consistent.
+- Keep profile reads and writes behind authenticated server functions, derive the owner from validated session context, and validate inputs with the shared schema to prevent cross-user access.
+- Keep internship ranking deterministic in the shared matching module and AI explanations in a server-only Responses helper so scores remain transparent and secrets never enter the browser.
+- Keep sample listings explicitly labeled as demonstrations with no active application actions, so fictional opportunities cannot mislead students.
+- Store only theme preference locally; student profiles persist in Cloud to support cross-device access.
