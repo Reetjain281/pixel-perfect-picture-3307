@@ -13,6 +13,7 @@ const job: Internship = {
   description: "Test",
   deadline: "2027-01-15",
   created_at: "2026-11-25",
+  is_published: true,
 };
 describe("Internship matching", () => {
   it("scores full alignment at 100 within the requested 0–100 range", () => {

@@ -23,6 +23,7 @@ export type Database = {
           domain: string
           duration: number
           id: string
+          is_published: boolean
           location: string
           skills: string[]
           stipend: number
@@ -37,6 +38,7 @@ export type Database = {
           domain: string
           duration: number
           id?: string
+          is_published?: boolean
           location: string
           skills: string[]
           stipend: number
@@ -51,6 +53,7 @@ export type Database = {
           domain?: string
           duration?: number
           id?: string
+          is_published?: boolean
           location?: string
           skills?: string[]
           stipend?: number
