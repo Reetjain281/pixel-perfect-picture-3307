@@ -36,6 +36,6 @@ use the editor.
 - Use TanStack leaf routes for the landing, auth, profile, dashboard and detail pages; shared presentation lives in reusable components to keep navigation consistent.
 - Keep profile reads and writes behind authenticated server functions, derive the owner from validated session context, and validate inputs with the shared schema to prevent cross-user access.
 - Keep internship ranking deterministic in the shared matching module and AI explanations in a server-only Responses helper so scores remain transparent and secrets never enter the browser.
-- Keep sample listings explicitly labeled as demonstrations with no active application actions, so fictional opportunities cannot mislead students.
+- Sample listings stay labeled as demonstrations; applications to them are stored only in the student tracker (owner-scoped RLS) and never sent anywhere, so fictional opportunities cannot mislead students.
 - Store only theme preference locally; student profiles persist in Cloud to support cross-device access.
 - Gate all visitor and student internship reads with the publication flag in database policies; new listings default private so future drafts cannot leak through lists, details, or AI lookups.

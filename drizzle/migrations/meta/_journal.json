@@ -15,6 +15,13 @@
       "when": 1795852869194,
       "tag": "0001_restrict_internship_publication_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795859144826,
+      "tag": "0002_create_applications",
+      "breakpoints": true
     }
   ]
 }

@@ -14,6 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
+      applications: {
+        Row: {
+          cover_note: string
+          created_at: string
+          id: string
+          internship_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          cover_note?: string
+          created_at?: string
+          id?: string
+          internship_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          cover_note?: string
+          created_at?: string
+          id?: string
+          internship_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_internship_id_fkey"
+            columns: ["internship_id"]
+            isOneToOne: false
+            referencedRelation: "internships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       internships: {
         Row: {
           company: string

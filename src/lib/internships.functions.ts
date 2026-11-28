@@ -98,3 +98,46 @@ export const explainMatch = createServerFn({ method: "POST" })
       return { text: "The AI explanation could not be completed. Please try again later." };
     }
   });
+export const listMyApplications = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("applications")
+      .select("id, status, cover_note, created_at, internship_id, internships(title, company, location, work_type, stipend)")
+      .eq("user_id", context.userId)
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data;
+  });
+export const applyToInternship = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { id: string; note: string }) => {
+    if (!/^[\da-f-]{36}$/i.test(input.id)) throw new Error("Invalid internship.");
+    const note = String(input.note ?? "").trim();
+    if (note.length > 1000) throw new Error("Keep your note under 1000 characters.");
+    return { id: input.id, note };
+  })
+  .handler(async ({ context, data }) => {
+    const { data: profile } = await context.supabase
+      .from("profiles").select("onboarded").eq("id", context.userId).single();
+    if (!profile?.onboarded) throw new Error("Complete your profile before applying.");
+    const { error } = await context.supabase.from("applications").upsert(
+      { user_id: context.userId, internship_id: data.id, cover_note: data.note, status: "submitted" },
+      { onConflict: "user_id,internship_id" },
+    );
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+export const withdrawApplication = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { id: string }) => {
+    if (!/^[\da-f-]{36}$/i.test(input.id)) throw new Error("Invalid application.");
+    return input;
+  })
+  .handler(async ({ context, data }) => {
+    const { error } = await context.supabase
+      .from("applications").update({ status: "withdrawn" })
+      .eq("id", data.id).eq("user_id", context.userId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });

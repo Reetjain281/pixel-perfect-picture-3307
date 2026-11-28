@@ -36,6 +36,13 @@ export function SiteHeader() {
           >
             My profile
           </Link>
+          <Link
+            to="/applications"
+            className={path === "/applications" ? "active" : ""}
+            onClick={() => setOpen(false)}
+          >
+            My applications
+          </Link>
         </nav>
         <div className="header-actions">
           <Button

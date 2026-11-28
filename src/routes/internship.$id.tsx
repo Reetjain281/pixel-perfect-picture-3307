@@ -1,13 +1,15 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { ArrowLeft, MapPin, Clock, Check, ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader, Footer } from "@/components/site-header";
 import { CompanyMark } from "@/components/internship-card";
 import { useAccount } from "@/components/account-provider";
-import { getProfile, explainMatch } from "@/lib/internships.functions";
+import { getProfile, explainMatch, listMyApplications, applyToInternship } from "@/lib/internships.functions";
 import { matchInternship, demoProfile, pageHead } from "@/lib/matching";
 import { internshipsQuery } from "./index";
 export const Route = createFileRoute("/internship/$id")({
@@ -35,6 +37,30 @@ function Detail() {
     enabled: !!user,
   });
   const match = matchInternship(job, profile?.onboarded ? profile : demoProfile);
+  const listApps = useServerFn(listMyApplications);
+  const apply = useServerFn(applyToInternship);
+  const qc = useQueryClient();
+  const { data: apps } = useQuery({
+    queryKey: ["applications", user?.id],
+    queryFn: () => listApps(),
+    enabled: !!user,
+  });
+  const applied = apps?.find((a) => a.internship_id === job.id && a.status === "submitted");
+  const [note, setNote] = useState("");
+  const [sending, setSending] = useState(false);
+  async function submit() {
+    setSending(true);
+    try {
+      await apply({ data: { id: job.id, note } });
+      await qc.invalidateQueries({ queryKey: ["applications"] });
+      toast.success("Application submitted! Track it under My applications.");
+      setNote("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not submit your application.");
+    } finally {
+      setSending(false);
+    }
+  }
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   async function generate() {
@@ -112,7 +138,8 @@ function Detail() {
               </p>
             </div>
             <p className="sample-note">
-              Sample listing for demonstration. Applications are not open through InternMatch yet.
+              Sample listing for demonstration. Applications are saved in your InternMatch tracker and
+              are not sent to a real company.
             </p>
           </section>
           <aside className="match-panel">
@@ -153,6 +180,40 @@ function Detail() {
               <Button asChild variant="hero" className="w-full">
                 <Link to={user ? "/profile" : "/auth"}>Get my personalized match</Link>
               </Button>
+            )}
+            <hr />
+            {!user ? (
+              <Button asChild className="w-full">
+                <Link to="/auth">Log in to apply</Link>
+              </Button>
+            ) : !profile?.onboarded ? (
+              <p className="text-sm text-muted-foreground">Complete your profile to apply.</p>
+            ) : applied ? (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-primary">
+                  <Check size={14} className="inline" /> You applied on{" "}
+                  {new Date(applied.created_at).toLocaleDateString("en-IN")}
+                </p>
+                <Button asChild variant="outline" className="w-full">
+                  <Link to="/applications">View my applications</Link>
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <label htmlFor="cover-note" className="text-sm font-medium">
+                  Why are you a good fit? (optional)
+                </label>
+                <Textarea
+                  id="cover-note"
+                  value={note}
+                  maxLength={1000}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="A short note about your interest and relevant projects"
+                />
+                <Button onClick={submit} disabled={sending} className="w-full">
+                  {sending ? "Submitting…" : "Apply now"}
+                </Button>
+              </div>
             )}
             {text && (
               <p className="ai-result" role="status">

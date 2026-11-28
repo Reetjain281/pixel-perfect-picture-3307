@@ -6,4 +6,6 @@
 - [x] Seed 18 sample internships and protect student data
 - [x] Verify desktop, mobile, authentication and matching
 
-Later iteration: full browse filters, saved/applied tracker, career tips, company posting.
+- [x] Apply to internships and track applications
+
+Later iteration: saved list, career tips, company posting.
