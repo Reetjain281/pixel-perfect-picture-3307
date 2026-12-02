@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { AccountProvider } from "@/components/account-provider";
 import { Toaster } from "sonner";
+import { N8nChat } from "@/components/n8n-chat";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -136,6 +137,7 @@ function RootComponent() {
       <AccountProvider>
         <Outlet />
         <Toaster richColors />
+        <N8nChat />
       </AccountProvider>
     </QueryClientProvider>
   );

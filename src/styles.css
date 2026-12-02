@@ -1774,3 +1774,30 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+/* n8n chat widget theme (html:root beats the widget stylesheet loaded later) */
+html:root {
+  --chat--color-primary: #4f46e5;
+  --chat--color-primary-shade-50: #4338ca;
+  --chat--color-primary-shade-100: #3730a3;
+  --chat--color-secondary: #7c3aed;
+  --chat--color-secondary-shade-50: #6d28d9;
+  --chat--header--background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --chat--header--color: #ffffff;
+  --chat--toggle--background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --chat--toggle--hover--background: linear-gradient(135deg, #4338ca, #6d28d9);
+  --chat--toggle--active--background: linear-gradient(135deg, #3730a3, #5b21b6);
+  --chat--message--user--background: #4f46e5;
+  --chat--message--user--color: #ffffff;
+  --chat--window--z-index: 60;
+  --chat--border-radius: 14px;
+}
+@media (max-width: 640px) {
+  html:root {
+    --chat--window--width: calc(100vw - 24px);
+    --chat--window--height: calc(100dvh - 110px);
+    --chat--window--bottom: 12px;
+    --chat--window--right: 12px;
+    --chat--toggle--size: 56px;
+  }
+}

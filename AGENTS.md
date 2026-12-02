@@ -39,3 +39,5 @@ use the editor.
 - Sample listings stay labeled as demonstrations; applications to them are stored only in the student tracker (owner-scoped RLS) and never sent anywhere, so fictional opportunities cannot mislead students.
 - Store only theme preference locally; student profiles persist in Cloud to support cross-device access.
 - Gate all visitor and student internship reads with the publication flag in database policies; new listings default private so future drafts cannot leak through lists, details, or AI lookups.
+
+- The n8n chat widget mounts once from __root via a client-only dynamic import with streaming on, because the n8n workflow streams replies and the library touches the browser.
